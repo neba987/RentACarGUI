@@ -1,39 +1,67 @@
-# Rent a Car — grafička Java aplikacija
+# RentACarGUI – Rent a Car aplikacija
 
-Projekat iz predmeta Objektno orijentisano programiranje. Aplikacija omogućava upravljanje voznim parkom, iznajmljivanje i vraćanje automobila i motocikala, pretragu, filtriranje, izmenu i brisanje slobodnih vozila, pregled istorije najma i ukupne zarade.
+**Verzija: 1.0.0**
+
+Projekat iz predmeta Objektno orijentisano programiranje, izrađen u programskom jeziku Java u okruženju Eclipse. Aplikacija koristi Java Swing za grafički interfejs i omogućava upravljanje voznim parkom i iznajmljivanje automobila i motocikala.
+
+## Funkcionalnosti
+
+- Pregled, dodavanje, izmena i brisanje slobodnih vozila.
+- Pretraga po registraciji, marki, modelu, tipu i klijentu; više reči može biti uneto bilo kojim redosledom, nezavisno od velikih i malih slova.
+- Filtriranje po tipu vozila i statusu dostupnosti.
+- Iznajmljivanje i vraćanje vozila, automatski obračun cene i ukupne zarade.
+- Validacija registracije, imena klijenta, telefona i ostalih podataka.
+- Istorija najma i automatsko lokalno čuvanje podataka.
 
 ## Pokretanje u Eclipse-u
 
-1. Potrebni su Eclipse IDE for Java Developers i JDK 8 ili noviji (preporučeno JDK 17 ili 21).
-2. File → Import → General → Existing Projects into Workspace → Next.
-3. Select archive file → Browse → izaberite RentACarGUI-Eclipse.zip.
-4. Obeležite RentACarGUI i kliknite Finish.
-5. Otvorite src/rentacar/Main.java, desni klik → Run As → Java Application.
+1. Instalirati Eclipse IDE for Java Developers i JDK 8 ili noviji (preporučeno JDK 17 ili 21).
+2. Na GitHub-u izabrati Code → Download ZIP i raspakovati arhivu.
+3. U Eclipse-u izabrati File → Import → General → Existing Projects into Workspace → Next.
+4. Izabrati Select root directory, pronaći raspakovani folder koji sadrži `.project`, označiti `RentACarGUI` i kliknuti Finish.
+5. Otvoriti `src/rentacar/Main.java`, desni klik → Run As → Java Application.
 
-Koristi se Java Swing, koji dolazi sa JDK-om. Nema dodatnih biblioteka, baze podataka ili internet konekcije.
+Nisu potrebne dodatne biblioteke, baza podataka ni internet konekcija. Ako Eclipse već ima projekat istog naziva, treba koristiti postojeći projekat sa ažuriranim fajlovima ili novi workspace.
 
-## Korišćenje
+## Obračun cene
 
-- Na kartici Vozni park izaberite red u tabeli, pa kliknite Iznajmi vozilo, Vrati vozilo, Izmeni ili Obriši. Dugmad zavise od statusa vozila.
-- Dodaj vozilo otvara formu za automobil ili motocikl. Registracija mora biti jedinstvena.
-- Najam zahteva ime i prezime, telefon i broj dana (1–365). Cena se računa automatski.
-- Automatik ima doplatu 500 RSD dnevno, motocikl preko 500 cm³ ima doplatu 300 RSD dnevno.
-- Zarada se evidentira prilikom iznajmljivanja; vraćanje vozila ne menja prethodno evidentirani iznos.
-- Istorija iznajmljivanja prikazuje aktivne i završene najmove.
-- Podaci se automatski čuvaju u lokalnoj datoteci `.rentacar-gui/podaci.dat` unutar korisničkog home direktorijuma. Pri prvom pokretanju aplikacija učitava šest primera vozila. Za resetovanje demonstracionih podataka zatvorite aplikaciju i preimenujte tu datoteku (ili napravite rezervnu kopiju). Ne učitavajte datoteke iz nepoznatih izvora. Aplikacija je namenjena jednom lokalnom korisniku, ne paralelnom radu više instanci.
+- Automobil sa automatskim menjačem: doplata 500 RSD po danu.
+- Motocikl sa više od 500 cm³: doplata 300 RSD po danu.
+- Najam na sedam ili više dana: popust od 10% na ukupnu cenu.
+- Primer: 3.500 RSD po danu × 7 dana × 0,90 = 22.050 RSD.
+- Zarada se evidentira prilikom iznajmljivanja; vraćanje vozila ne menja već evidentiranu cenu.
 
-## OOP
+## Primena OOP principa
 
-- `Vozilo`: apstraktna klasa, privatni atributi, validacija, apstraktna metoda `izracunajCenu`.
-- `Automobil`, `Motocikl`: naslednici, `@Override` različit obračun cene.
-- `Iznajmljivanje`: interfejs koji definiše operacije iznajmljivanja, vraćanja i provere dostupnosti.
-- `Klijent`: privatni podaci sa proverama ispravnosti.
-- `RentACar`: `ArrayList<Vozilo>` i `ArrayList<EvidencijaNajma>`, poslovna logika; polimorfni poziv `vozilo.izracunajCenu(...)`.
-- `EvidencijaNajma`: istorija najma i vraćanja.
-- `SkladistePodataka`: lokalno učitavanje i čuvanje objekata.
-- `GlavniProzor`: Swing komponente i događaji.
-- `Main`: pokretanje aplikacije.
+| Princip | Realizacija |
+| --- | --- |
+| Enkapsulacija | Privatni atributi, getteri, setteri i validacija u klasama `Vozilo`, `Klijent` i naslednicima. |
+| Nasleđivanje | `Automobil` i `Motocikl` nasleđuju klasu `Vozilo`. |
+| Polimorfizam | `@Override` metoda `izracunajCenu(int brojDana)`; poziv preko reference tipa `Vozilo` u klasi `RentACar`. |
+| Apstrakcija | Apstraktna klasa `Vozilo` i interfejs `Iznajmljivanje`. |
+| Kolekcije | `ArrayList<Vozilo>` i `ArrayList<EvidencijaNajma>` u klasi `RentACar`. |
+
+## Struktura projekta
+
+Izvorni kod se nalazi u paketu `rentacar`, u folderu `src`.
+
+| Klasa / interfejs | Namena |
+| --- | --- |
+| `Vozilo` | Zajednički podaci i ponašanje vozila. |
+| `Automobil` | Podaci o menjaču i obračun cene automobila. |
+| `Motocikl` | Kubikaža i obračun cene motocikla. |
+| `Klijent` | Podaci i validacija klijenta. |
+| `Iznajmljivanje` | Interfejs za iznajmljivanje, vraćanje i dostupnost. |
+| `RentACar` | Kolekcije, pretraga, upravljanje vozilima i najmovima. |
+| `EvidencijaNajma` | Podaci o aktivnim i završenim najmovima. |
+| `SkladistePodataka` | Lokalno učitavanje i čuvanje podataka. |
+| `GlavniProzor` | Grafički interfejs i korisničke akcije. |
+| `Main` | Pokretanje aplikacije. |
+
+## Čuvanje podataka
+
+Podaci se čuvaju u datoteci `.rentacar-gui/podaci.dat` unutar korisničkog home direktorijuma. Pri prvom pokretanju aplikacija učitava šest primera vozila. Za resetovanje demonstracionih podataka zatvoriti aplikaciju i preimenovati datoteku uz pravljenje rezervne kopije. Ne učitavati datoteke iz nepoznatih izvora. Aplikacija je namenjena jednom lokalnom korisniku.
 
 ## GitHub
 
-Repozitorijum treba da bude javan. `.gitignore` isključuje generisane `.class` fajlove i `bin/`. Verzije projekta evidentirati smislenim commit-ovima tokom stvarnog rada.
+Repozitorijum sadrži izvorni kod i Eclipse konfiguraciju. Generisani `.class` fajlovi i folder `bin/` isključeni su pomoću `.gitignore` fajla. Lokalni podaci korisnika ne postavljaju se na GitHub.
