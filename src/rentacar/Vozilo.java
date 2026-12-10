@@ -16,6 +16,9 @@ public abstract class Vozilo implements Iznajmljivanje, java.io.Serializable {
             throw new IllegalArgumentException("Registracija ne sme biti prazna.");
         }
         this.registracija = registracija.trim().toUpperCase(Locale.ROOT);
+        if (!this.registracija.matches("[\\p{L}0-9-]{3,15}")) {
+            throw new IllegalArgumentException("Neispravan format registracije.");
+        }
         setMarka(marka);
         setModel(model);
         setCenaPoDanu(cenaPoDanu);
