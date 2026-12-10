@@ -223,13 +223,10 @@ public class GlavniProzor extends JFrame {
     }
     private void osveziTabelu() {
         modelVozila.setRowCount(0);
-        String q = pretraga.getText().trim().toLowerCase(Locale.ROOT);
-        for (Vozilo v : servis.getVozila()) {
+        for (Vozilo v : servis.pretraziVozila(pretraga.getText())) {
             boolean auto = v instanceof Automobil;
             String tip = auto ? "Automobil" : "Motocikl";
             String klijent = v.jeDostupno() ? "—" : v.getTrenutniKlijent().getImePrezime();
-            String tekst = (v.getRegistracija()+" "+v.getMarka()+" "+v.getModel()+" "+tip+" "+klijent).toLowerCase(Locale.ROOT);
-            if (!tekst.contains(q)) continue;
             if (tipFilter.getSelectedIndex()==1 && !auto || tipFilter.getSelectedIndex()==2 && auto) continue;
             if (statusFilter.getSelectedIndex()==1 && !v.jeDostupno() || statusFilter.getSelectedIndex()==2 && v.jeDostupno()) continue;
             String spec = auto ? (((Automobil)v).isAutomatik() ? "Automatik" : "Manuelni") : ((Motocikl)v).getKubikaza()+" cm³";

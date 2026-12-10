@@ -2,6 +2,7 @@ package rentacar;
 
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Locale;
 
 public class RentACar implements Serializable {
     private static final long serialVersionUID = 1L;
@@ -24,6 +25,28 @@ public class RentACar implements Serializable {
             }
         }
         return null;
+    }
+
+    // Pretraga po svim unetim rečima, bez obzira na redosled i veličinu slova.
+    public ArrayList<Vozilo> pretraziVozila(String upit) {
+        ArrayList<Vozilo> rezultati = new ArrayList<>();
+        if (upit == null || upit.trim().isEmpty()) return getVozila();
+        String[] reci = upit.trim().toLowerCase(Locale.ROOT).split("\\s+");
+        for (Vozilo v : vozila) {
+            String tip = v instanceof Automobil ? "Automobil" : "Motocikl";
+            String klijent = v.jeDostupno() ? "—" : v.getTrenutniKlijent().getImePrezime();
+            String tekst = (v.getRegistracija() + " " + v.getMarka() + " "
+                    + v.getModel() + " " + tip + " " + klijent).toLowerCase(Locale.ROOT);
+            boolean odgovara = true;
+            for (String rec : reci) {
+                if (!tekst.contains(rec)) {
+                    odgovara = false;
+                    break;
+                }
+            }
+            if (odgovara) rezultati.add(v);
+        }
+        return rezultati;
     }
 
     // Vraćamo kopiju liste, tako da se original ne može direktno menjati.
