@@ -26,7 +26,12 @@ public class Motocikl extends Vozilo {
         proveriBrojDana(brojDana);
         // Motocikl iznad 500 kubika košta dodatnih 300 RSD dnevno.
         double dnevnaCena = getCenaPoDanu() + (kubikaza > 500 ? 300 : 0);
-        return dnevnaCena * brojDana;
+        double ukupnaCena = dnevnaCena * brojDana;
+        // Za najam od sedam ili više dana odobravamo 10% popusta.
+        if (brojDana >= 7) {
+            ukupnaCena *= 0.90;
+        }
+        return ukupnaCena;
     }
 
     @Override

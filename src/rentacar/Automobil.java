@@ -23,7 +23,12 @@ public class Automobil extends Vozilo {
         proveriBrojDana(brojDana);
         // Automatski menjač povećava dnevnu cenu za 500 RSD.
         double dnevnaCena = getCenaPoDanu() + (automatik ? 500 : 0);
-        return dnevnaCena * brojDana;
+        double ukupnaCena = dnevnaCena * brojDana;
+        // Za najam od sedam ili više dana odobravamo 10% popusta.
+        if (brojDana >= 7) {
+            ukupnaCena *= 0.90;
+        }
+        return ukupnaCena;
     }
 
     @Override
