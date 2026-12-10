@@ -18,6 +18,9 @@ public class Klijent implements java.io.Serializable {
         if (imePrezime == null || imePrezime.trim().isEmpty()) {
             throw new IllegalArgumentException("Ime i prezime ne smeju biti prazni.");
         }
+        if (!imePrezime.trim().matches("\\p{L}+(?:[ '-]\\p{L}+)*")) {
+            throw new IllegalArgumentException("Ime i prezime mogu sadržati samo slova, razmake, crtice i apostrofe.");
+        }
         this.imePrezime = imePrezime.trim();
     }
 
